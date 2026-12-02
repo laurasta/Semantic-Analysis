@@ -1,0 +1,17 @@
+[
+  {
+    "aspect": "maistas",
+    "sentiment": "teigiamas",
+    "evidence": "Sriuba gardi"
+  },
+  {
+    "aspect": "kaina",
+    "sentiment": "neigiamas",
+    "evidence": "kainos per aukštos"
+  },
+  {
+    "aspect": "meniu",
+    "sentiment": "neutralus",
+    "evidence": "Meniu yra desertų"
+  }
+]
