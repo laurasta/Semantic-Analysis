@@ -83,16 +83,6 @@ Parodo vieno atsiliepimo kelią: įvestis, patikra, užklausos formavimas, GAI k
 
 [PlantUML kodas](diagrams/03-sequence.puml)
 
-## 5. LLM panaudojimas rengiant diagramas
-
-**Naudotas LLM:** ChatGPT.
-
-Toliau pateiktas užklausos pavyzdys apibendrina diagramoms rengti naudotą specifikaciją:
-
-> Sukurk tris UML diagramas PlantUML kalba lietuviškų atsiliepimų aspektų sentimentų analizės sistemai: panaudojimo atvejų, komponentų ir sekos. Taikymo įmonė – Wolt, tačiau integraciją rodyk kaip siūlomą modulį. Analitikas pateikia tekstą X, sistema paruošia instrukciją, kviečia išorinį generatyvinį modelį per Gemini API ir gauna aspektų, sentimentų bei teksto ištraukų JSON. Įtrauk atsakymo tikrinimą, rezultatų saugojimą ir klaidų scenarijus. Atskirai parodyk, kuri funkcija atliekama GAI.
-
-LLM padėjo pasiūlyti komponentus ir parengti PlantUML tekstą. Diagramose išlaikytas bendras X ir išvesties formatas, modelis atskirtas nuo vietinių komponentų, o klaidų šakos pateiktos sekos diagramoje. Šis projektavimas nepakeičia būsimo sistemos realizavimo ir eksperimentinio vertinimo.
-
-## 6. Išvada
+## 5. Išvada
 
 „Wolt“ restoranų partnerių atsiliepimų analizė yra tinkamas siūlomo sprendimo taikymo atvejis, nes teksto analizę galima susieti su konkrečiais klientų patirties aspektais. UML diagramos parodo naudotojo funkcijas, architektūros komponentus ir GAI kvietimo eigą. Generatyvinis modelis naudojamas aspektams ir sentimentams nustatyti bei struktūruotai išvesčiai generuoti. Galutinį rezultatą peržiūri analitikas.
