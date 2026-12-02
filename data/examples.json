@@ -1,0 +1,88 @@
+[
+  {
+    "id": "ex01",
+    "X": "Maistas skanus, bet aptarnavimas lėtas.",
+    "y": [
+      {
+        "aspect": "maistas",
+        "sentiment": "teigiamas",
+        "evidence": "Maistas skanus"
+      },
+      {
+        "aspect": "aptarnavimas",
+        "sentiment": "neigiamas",
+        "evidence": "aptarnavimas lėtas"
+      }
+    ]
+  },
+  {
+    "id": "ex02",
+    "X": "Kainos per didelės, tačiau porcijos dosnios.",
+    "y": [
+      {
+        "aspect": "kaina",
+        "sentiment": "neigiamas",
+        "evidence": "Kainos per didelės"
+      },
+      {
+        "aspect": "porcijos dydis",
+        "sentiment": "teigiamas",
+        "evidence": "porcijos dosnios"
+      }
+    ]
+  },
+  {
+    "id": "ex03",
+    "X": "Darbuotojai mandagūs ir paslaugūs.",
+    "y": [
+      {
+        "aspect": "aptarnavimas",
+        "sentiment": "teigiamas",
+        "evidence": "Darbuotojai mandagūs ir paslaugūs"
+      }
+    ]
+  },
+  {
+    "id": "ex04",
+    "X": "Meniu yra vegetariškų patiekalų.",
+    "y": [
+      {
+        "aspect": "meniu",
+        "sentiment": "neutralus",
+        "evidence": "Meniu yra vegetariškų patiekalų"
+      }
+    ]
+  },
+  {
+    "id": "ex05",
+    "X": "Aplinka jauki, bet muzika per garsi.",
+    "y": [
+      {
+        "aspect": "aplinka",
+        "sentiment": "teigiamas",
+        "evidence": "Aplinka jauki"
+      },
+      {
+        "aspect": "muzika",
+        "sentiment": "neigiamas",
+        "evidence": "muzika per garsi"
+      }
+    ]
+  },
+  {
+    "id": "ex06",
+    "X": "Maistas visai neskanus.",
+    "y": [
+      {
+        "aspect": "maistas",
+        "sentiment": "neigiamas",
+        "evidence": "Maistas visai neskanus"
+      }
+    ]
+  },
+  {
+    "id": "ex07",
+    "X": "Nieko apie tai pasakyti negaliu.",
+    "y": []
+  }
+]
