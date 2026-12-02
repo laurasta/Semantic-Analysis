@@ -1,0 +1,36 @@
+@startuml
+title Komponentai: generatyvinio DI integracija
+top to bottom direction
+skinparam shadowing false
+skinparam backgroundColor white
+package "Siūlomas analizės modulis" {
+  component "Naudotojo sąsaja" as UI
+  component "Analizės valdiklis" as Controller
+  component "Teksto paruošimas" as Prepare
+  component "Užklausos formavimas" as Prompt
+  component "GAI API klientas" as Client
+  component "Atsakymo tikrinimas" as Validator
+  database "Analizės rezultatų\nsaugykla" as DB
+}
+cloud "Išorinė GAI paslauga" {
+  component "Gemini API\nGeneratyvinis kalbos modelis" as Model
+}
+UI --> Controller : tekstas X
+Controller --> Prepare : patikrinti ir paruošti X
+Controller --> Prompt : sudaryti instrukciją su X
+Controller --> Client : perduoti užklausą
+Client --> Model : HTTPS: instrukcija + X
+Model --> Client : sugeneruotas JSON
+Controller --> Validator : tikrinti modelio atsakymą
+Controller --> DB : saugoti tik patikrintą rezultatą
+Controller --> UI : rezultatas arba klaida
+note bottom of Model
+  GAI nustato aspektus ir sentimentus,
+  sugeneruoja struktūruotą atsakymą.
+end note
+note bottom of Validator
+  Tikrinama schema, leistinos žymės
+  ir ištraukų buvimas pradiniame tekste.
+  Tai negarantuoja semantinio teisingumo.
+end note
+@enduml

@@ -1,0 +1,22 @@
+@startuml
+title Panaudojimo atvejai: atsiliepimų analizės modulis
+left to right direction
+skinparam shadowing false
+skinparam backgroundColor white
+actor "Restorano analitikas" as User
+actor "Generatyvinio DI paslauga\n(Gemini API)" as GAI
+rectangle "Siūlomas atsiliepimų analizės modulis" {
+  usecase "Analizuoti lietuvišką\natsiliepimą" as Analyze
+  usecase "Generuoti aspektų ir\nsentimentų JSON" as Generate
+  usecase "Peržiūrėti analizės\nrezultatą" as View
+}
+User --> Analyze
+User --> View
+Analyze ..> Generate : <<include>>
+GAI --> Generate
+note bottom of Generate
+  GAI gauna tekstą ir instrukciją.
+  Sugeneruoja aspektus, sentimentus
+  ir pagrindžiančias teksto ištraukas.
+end note
+@enduml

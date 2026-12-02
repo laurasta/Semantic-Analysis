@@ -1,0 +1,38 @@
+@startuml
+title Sekos diagrama: nuo atsiliepimo X iki prognozės
+skinparam shadowing false
+skinparam backgroundColor white
+autonumber
+actor "Analitikas" as User
+boundary "Sąsaja" as UI
+control "Analizės modulis" as App
+participant "Gemini API\nGAI modelis" as Model
+database "Rezultatų saugykla" as DB
+User -> UI : Įvesti atsiliepimą X
+UI -> App : analizuoti(X)
+App -> App : Patikrinti ir paruošti tekstą
+alt Įvestis netinkama
+  App --> UI : Įvesties klaida
+  UI --> User : Prašyti pataisyti įvestį
+else Įvestis tinkama
+  App -> App : Suformuoti instrukciją ir JSON schemą
+  App -> Model : Instrukcija + X
+  alt API nepasiekiama arba grąžina klaidą
+    Model --> App : API klaida
+    App --> UI : Analizė nepavyko
+    UI --> User : Pranešti apie klaidą
+  else API grąžina atsakymą
+    Model --> App : Aspektai, sentimentai, ištraukos
+    App -> App : Patikrinti schemą, žymes ir ištraukas
+    alt Atsakymas tinkamos struktūros
+      App -> DB : Išsaugoti X ir prognozę y_hat
+      DB --> App : Išsaugota
+      App --> UI : Struktūruotas rezultatas y_hat
+      UI --> User : Parodyti rezultatų lentelę
+    else Atsakymas netinkamos struktūros
+      App --> UI : Rezultato patikros klaida
+      UI --> User : Pranešti, kad rezultatas nepatvirtintas
+    end
+  end
+end
+@enduml
